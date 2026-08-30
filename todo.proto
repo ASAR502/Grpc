@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package todoPackage;
+
+service Todo {
+    rpc CreateTodo (CreateTodoRequest) returns (TodoItem);
+
+    rpc ReadTodos (Empty) returns (TodoList);
+
+    rpc ReadTodosStream (Empty) returns (stream TodoItem);
+}
+
+message Empty {}
+
+message CreateTodoRequest {
+    string text = 1;
+}
+
+message TodoItem {
+    int32 id = 1;
+    string text = 2;
+}
+
+message TodoList {
+    repeated TodoItem items = 1;
+}
